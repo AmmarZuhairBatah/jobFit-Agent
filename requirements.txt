@@ -1,0 +1,6 @@
+groq
+pydantic
+python-dotenv
+pytest
+matplotlib
+streamlit

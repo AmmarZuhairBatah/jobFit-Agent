@@ -1,0 +1,25 @@
+{
+  "candidate": "Ammar Zuhair",
+  "location": "Sharjah, UAE",
+  "min_salary_aed_month": 5000,
+  "education": "BSc (Hons) Computer Systems, Heriot-Watt University Dubai, 2026 (BCS-accredited)",
+  "languages": ["English", "Arabic"],
+  "skills": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript",
+    "SQL",
+    "Relational database design",
+    "Data structures and algorithms",
+    "HTML",
+    "CSS",
+    "LLM / prompt engineering",
+    "Systems management",
+    "Excel"
+  ],
+  "evidence": {
+    "LLM / prompt engineering": "Dissertation: Python pipeline (Groq API, Llama-3.1-8B) benchmarking zero-shot, few-shot and chain-of-thought prompts on GSM8K, 300 API calls plus a 12-participant human evaluation.",
+    "Excel": "Inzio Advisory (Nov 2023 - Mar 2024): managed a complex Excel database, market research, multi-topic surveys."
+  }
+}
