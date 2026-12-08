@@ -1,0 +1,16 @@
+[MADE-UP SAMPLE AD FOR TESTING]
+
+Senior Machine Learning Engineer
+Contoso Analytics (fictional company) - Abu Dhabi, UAE
+
+You will lead the design and deployment of deep learning models in production.
+
+Must have:
+- 5+ years building ML systems
+- PyTorch or TensorFlow
+- AWS
+- Kubernetes and Docker
+- MLOps
+- Python
+
+Competitive package.

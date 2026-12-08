@@ -1,0 +1,4 @@
+id,url,source,date_found,title,company,location,salary_aed_month,required_skills,decision,notes
+s1,,made-up sample,2026-12-08,Junior AI Automation Engineer,Northwind Freight Solutions,"Dubai, UAE",9000,Python; SQL; LLM APIs; prompt engineering; Excel; communication,Apply,Strong match
+s2,,made-up sample,2026-12-08,Senior Machine Learning Engineer,Contoso Analytics,"Abu Dhabi, UAE",,PyTorch; TensorFlow; AWS; Kubernetes; Docker; MLOps; Python,Skip,Needs 5+ years
+s3,,made-up sample,2026-12-08,Data Entry Assistant,Fabrikam Trading,"Sharjah, UAE",3500,Excel; typing; English; Arabic,Skip,Below salary floor

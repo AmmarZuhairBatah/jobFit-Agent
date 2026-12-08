@@ -1,0 +1,18 @@
+[MADE-UP SAMPLE AD FOR TESTING]
+
+Junior AI Automation Engineer
+Northwind Freight Solutions (fictional company) - Dubai, UAE
+
+About the role
+We are looking for a junior engineer to automate internal workflows with large language models.
+
+Requirements
+- Degree in Computer Science or similar
+- Python
+- SQL
+- Experience with LLM APIs and prompt engineering
+- Excel
+- Good communication skills
+- 0-2 years of experience
+
+Salary: AED 7,000 - 9,000 per month
