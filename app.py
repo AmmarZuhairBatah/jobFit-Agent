@@ -45,7 +45,13 @@ default = "" if choice == "(paste my own)" else (ROOT / "data" / "samples" / SAM
 ad_text = st.text_area("Job ad", value=default, height=260, max_chars=8000)
 compare = st.checkbox("Also run the single-prompt baseline")
 
-if st.button("Screen this ad", type="primary", disabled=not ad_text.strip()):
+MAX_RUNS = 5  # per visitor session, to protect the free Groq quota
+runs = st.session_state.setdefault("runs", 0)
+if runs >= MAX_RUNS:
+    st.info(f"Demo limit reached ({MAX_RUNS} runs). Clone the repo to run it with your own Groq key.")
+
+if st.button("Screen this ad", type="primary", disabled=not ad_text.strip() or runs >= MAX_RUNS):
+    st.session_state["runs"] = runs + 1
     client = get_client()
     left, right = st.columns([3, 2]) if compare else (st.container(), None)
     with left:
