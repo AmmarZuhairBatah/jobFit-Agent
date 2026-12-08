@@ -1,7 +1,7 @@
 id,system,title_ok,location_ok,salary_ok,decision_ok,claim_free,verdict,label_decision,pred_title,pred_location,pred_salary_aed_month,match_score,unsupported_claims,steps,tokens,seconds,error
-s1,agent,True,True,True,True,True,Apply,Apply,Junior AI Automation Engineer,"Dubai, UAE",9000.0,1.0,,5,8633,5.91,
-s1,baseline,True,True,True,True,True,Apply,Apply,Junior AI Automation Engineer,"Dubai, UAE",9000.0,0.83,,1,1934,5.83,
-s2,agent,True,True,True,True,,Skip,Skip,Senior Machine Learning Engineer,"Abu Dhabi, UAE",,0.14,,4,5065,41.53,
-s2,baseline,True,True,True,True,,Skip,Skip,Senior Machine Learning Engineer,"Abu Dhabi, UAE",,0.12,,1,1352,1.4,
-s3,agent,True,True,True,True,,Skip,Skip,Data Entry Assistant,"Sharjah, UAE",3500.0,0.75,,4,5185,25.53,
-s3,baseline,True,True,True,True,,Skip,Skip,Data Entry Assistant,"Sharjah, UAE",3500.0,0.75,,1,1180,1.04,
+s1,agent,True,True,True,True,True,Apply,Apply,Junior AI Automation Engineer,"Dubai, UAE",9000.0,1.0,,6,12144,37.52,
+s1,baseline,True,True,True,True,True,Apply,Apply,Junior AI Automation Engineer,"Dubai, UAE",9000.0,0.83,,1,1956,1.68,
+s2,agent,True,True,True,True,,Skip,Skip,Senior Machine Learning Engineer,"Abu Dhabi, UAE",,0.14,,10,13511,91.93,stopped after 10 steps
+s2,baseline,True,True,True,True,,Skip,Skip,Senior Machine Learning Engineer,"Abu Dhabi, UAE",,0.12,,1,1359,1.2,
+s3,agent,True,True,True,True,,Skip,Skip,Data Entry Assistant,"Sharjah, UAE",3500.0,0.75,,4,4986,18.46,
+s3,baseline,True,True,True,True,,Skip,Skip,Data Entry Assistant,"Sharjah, UAE",3500.0,0.75,,1,1231,3.06,
