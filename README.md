@@ -1,5 +1,7 @@
 # JobFit Agent
 
+**Live demo:** https://jobfit-agent-az.streamlit.app/
+
 A tool-using AI agent that screens job ads for me: it reads an ad, checks it against my real skills and my salary floor, decides Apply or Skip, drafts a short cover note that only claims skills I have, and logs the result to a tracker. It is evaluated against a single-prompt baseline on hand-labelled job ads.
 
 **Status:** in progress. Evaluation on 30 labelled ads runs in January 2027; results will be added here.
@@ -39,7 +41,7 @@ Coming in January 2027.
 
 ## Tools
 
-Python, Groq API (`openai/gpt-oss-20b`), Pydantic, pytest, matplotlib, Streamlit.
+Python, Groq API (`openai/gpt-oss-20b`), Pydantic, pytest, matplotlib, Streamlit (hosted on Streamlit Community Cloud).
 
 ## Run it
 
