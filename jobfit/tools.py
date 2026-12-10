@@ -174,7 +174,7 @@ def draft_cover_note(job: dict, match: dict, profile: dict, client, usage: Usage
         education=profile.get("education", ""),
     )
     note = ""
-    max_tokens = 2000  # gpt-oss "thinks" before writing, so leave plenty of room
+    max_tokens = 4000  # gpt-oss "thinks" before writing, so leave plenty of room
     for _ in range(3):
         resp = chat(client, usage, messages=[{"role": "user", "content": prompt}], max_completion_tokens=max_tokens)
         choice = resp.choices[0]

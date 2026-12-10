@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import tools
-from .llm import Usage, chat
+from .llm import DailyLimitReached, Usage, chat
 
 MAX_STEPS = 10
 
@@ -16,14 +16,27 @@ Use the tools, one at a time:
 2. Call match_skills with the required_skills from extract_job.
 3. Call check_salary with the salary fields from extract_job.
 4. Decide the verdict. Apply only if ALL are true:
-   - check_salary status is "ok" or "not_listed" (a missing salary is fine),
-   - match_score is 0.5 or higher,
-   - years_experience is 2 or less, or not stated.
+   - the job is in {locations}, or is fully remote (on-site anywhere else, e.g. Abu Dhabi or Al Ain, means Skip),
+   - it is a technical, AI, automation or software role, not a {avoid} role,
+   - years_experience is {max_years} or less, or not stated,
+   - check_salary status is "ok" or "not_listed".
+   The skill match score does NOT decide the verdict: a low score is fine, the candidate learns fast.
    Otherwise Skip.
 5. If the verdict is Apply, call draft_cover_note.
 6. Call log_to_tracker with the verdict and a one-sentence reason.
 Then reply with a two-line summary: the verdict, and why.
 If a tool returns an error, fix the input and try again once. Never invent skills or facts."""
+
+
+def system_prompt(profile: dict) -> str:
+    prefs = profile.get("preferences", {})
+    return SYSTEM_PROMPT.format(
+        name=profile["candidate"],
+        locations=" or ".join(prefs.get("ok_locations", ["Dubai"])),
+        avoid=" / ".join(prefs.get("avoid_role_types", ["sales"])),
+        max_years=prefs.get("max_min_years_experience", 4),
+    )
+
 
 TOOL_SCHEMAS = [
     {"type": "function", "function": {
@@ -151,7 +164,7 @@ def run_agent(ad_text: str, client, profile: Optional[dict] = None, tracker_path
     box = ToolBox(ad_text, profile, client, usage, tracker_path, dry_run)
     result = Result(system="agent")
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT.format(name=profile["candidate"])},
+        {"role": "system", "content": system_prompt(profile)},
         {"role": "user", "content": "Screen this job ad."},
     ]
     start = time.perf_counter()
@@ -188,6 +201,8 @@ def run_agent(ad_text: str, client, profile: Optional[dict] = None, tracker_path
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(out, default=str)})
         else:
             result.error = f"stopped after {MAX_STEPS} steps"
+    except DailyLimitReached:
+        raise
     except Exception as err:  # noqa: BLE001
         result.error = f"{type(err).__name__}: {err}"[:300]
 

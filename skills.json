@@ -165,5 +165,16 @@
   "projects": [
     "JobFit Agent (2026): a tool-using AI agent in Python that screens job ads, checks skills and salary, drafts cover notes that only claim real skills, with an evaluation harness comparing it to a single-prompt baseline. Live demo: https://jobfit-agent-az.streamlit.app/",
     "Honours dissertation (2026): benchmarked zero-shot, few-shot and chain-of-thought prompting on Llama-3.1-8B with a 12-person human evaluation; few-shot scored best."
-  ]
+  ],
+  "preferences": {
+    "ok_locations": [
+      "Dubai",
+      "Sharjah"
+    ],
+    "remote_ok": true,
+    "max_min_years_experience": 4,
+    "avoid_role_types": [
+      "sales / business development"
+    ]
+  }
 }

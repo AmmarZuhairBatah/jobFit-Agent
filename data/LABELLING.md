@@ -20,8 +20,11 @@ For each ad:
 | location | City first, e.g. `Dubai, UAE` |
 | salary_aed_month | TOP of the salary range in AED per month, as a plain number (9000). Convert if needed (USD x 3.6725, yearly / 12). Leave blank if no salary is given |
 | required_skills | Skills the ad asks for, separated by `;` |
-| decision | `Apply` or `Skip`, using the same rule as the agent: salary at or above 5,000 AED/month or not listed, at least half the skills match yours, and 2 years of experience or less asked for |
+| decision | `Apply` or `Skip`: your own honest call. Don't look at the agent's verdict first |
 | notes | Anything useful |
 
 Aim for a mix: about half Apply and half Skip, and at least 5 ads with no salary listed.
+
+Ads a01-a15 were used to tune the agent's decision rule. Ads a16-a30 are the held-out test set: label them before
+changing any prompt, and report their results as the main result.
 See `data/samples/labels.csv` for 3 filled-in examples.

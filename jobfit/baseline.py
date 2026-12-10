@@ -9,7 +9,7 @@ from typing import Optional
 
 from . import tools
 from .agent import Result
-from .llm import Usage, chat
+from .llm import DailyLimitReached, Usage, chat
 
 BASELINE_PROMPT = """You screen one job ad for {name}, a 2026 computer science graduate.
 Candidate skills: {skills}
@@ -25,9 +25,10 @@ Field rules: salary_min / salary_max are numbers or null; currency is a 3-letter
 month, year, week, day, hour or null; required_skills is a list of short skill names (max 15); years_experience is
 the minimum years asked for, or null.
 
-Verdict rules: "Apply" only if ALL are true: the salary converted to AED per month is at or above the floor, or no
-salary is stated; at least half the required skills are among the candidate skills; years_experience is 2 or less,
-or not stated. Otherwise "Skip". reason is one sentence.
+Verdict rules: "Apply" only if ALL are true: the job is in {locations} or fully remote (on-site anywhere else
+means Skip); it is a technical, AI, automation or software role, not a {avoid} role; years_experience is
+{max_years} or less, or not stated; the salary converted to AED per month is at or above the floor, or no salary is
+stated. The share of matching skills does NOT decide the verdict. Otherwise "Skip". reason is one sentence.
 
 cover_note: if Apply, at most 120 words using ONLY the candidate skills and evidence above, tone between formal and
 casual, no phone number. If Skip, use ""."""
@@ -43,6 +44,9 @@ def run_baseline(ad_text: str, client, profile: Optional[dict] = None) -> Result
         evidence=json.dumps(profile.get("evidence", {})),
         education=profile.get("education", ""),
         floor=profile["min_salary_aed_month"],
+        locations=" or ".join(profile.get("preferences", {}).get("ok_locations", ["Dubai"])),
+        avoid=" / ".join(profile.get("preferences", {}).get("avoid_role_types", ["sales"])),
+        max_years=profile.get("preferences", {}).get("max_min_years_experience", 4),
     )
     start = time.perf_counter()
     try:
@@ -62,6 +66,8 @@ def run_baseline(ad_text: str, client, profile: Optional[dict] = None) -> Result
         result.note = str(data.get("cover_note") or "").strip()
         if result.note:
             result.unsupported_claims = tools.find_unsupported_claims(result.note, profile, result.match["missing"])
+    except DailyLimitReached:
+        raise
     except Exception as err:  # noqa: BLE001
         result.error = f"{type(err).__name__}: {err}"[:300]
     result.steps = 1

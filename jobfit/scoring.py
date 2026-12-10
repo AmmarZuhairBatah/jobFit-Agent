@@ -1,20 +1,32 @@
 """Compare one Result with one hand-made label row."""
+import difflib
 import re
 
+LOCATION_ALIASES = {"al ayn": "al ain", "alain": "al ain", "abudhabi": "abu dhabi"}
 
 
 def _words(text) -> str:
-    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower()).split())
+    text = str(text or "").lower().replace("&", " and ")
+    text = re.sub(r"\(.*?\)", " ", text)  # drop "(Node.js & AI Integration)" style extras
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", text).split())
 
 
 def title_ok(pred, label) -> bool:
     p, l = _words(pred), _words(label)
-    return bool(p and l) and (p == l or l in p or p in l)
+    if not (p and l):
+        return False
+    if p == l or l in p or p in l:
+        return True
+    return difflib.SequenceMatcher(None, p, l).ratio() >= 0.85  # forgives small typos
 
 
 def location_ok(pred, label) -> bool:
     city = _words(str(label).split(",")[0])
-    return bool(city) and city in _words(pred)
+    pred_words = _words(pred)
+    city = LOCATION_ALIASES.get(city, city)
+    for alias, real in LOCATION_ALIASES.items():
+        pred_words = pred_words.replace(alias, real)
+    return bool(city) and city in pred_words
 
 
 def salary_ok(pred_aed, label_aed) -> bool:
