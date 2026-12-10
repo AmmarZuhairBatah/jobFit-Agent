@@ -157,9 +157,13 @@
     }
   ],
   "evidence": {
+    "Prompt engineering and LLMs": "Dissertation: Python pipeline benchmarking zero-shot, few-shot and chain-of-thought prompts on Llama-3.1-8B (GSM8K, 300 API calls, 12-person human evaluation); few-shot scored best.",
     "Python": "Wrote the dissertation's benchmarking pipeline in Python.",
     "Excel": "Inzio Advisory (Nov 2023 - Mar 2024): managed a complex Excel database.",
-    "Market research": "Inzio Advisory (Nov 2023 - Mar 2024): targeted market research and multi-topic surveys.",
-    "Prompt engineering and LLMs": "Honours dissertation: built an automated Python pipeline (Groq API, Llama-3.1-8B) benchmarking zero-shot, few-shot and chain-of-thought prompts on GSM8K, with 300 API calls and a 12-participant human evaluation. Few-shot scored best (30% vs 23% and 24%)."
-  }
+    "Market research": "Inzio Advisory (Nov 2023 - Mar 2024): targeted market research and multi-topic surveys."
+  },
+  "projects": [
+    "JobFit Agent (2026): a tool-using AI agent in Python that screens job ads, checks skills and salary, drafts cover notes that only claim real skills, with an evaluation harness comparing it to a single-prompt baseline. Live demo: https://jobfit-agent-az.streamlit.app/",
+    "Honours dissertation (2026): benchmarked zero-shot, few-shot and chain-of-thought prompting on Llama-3.1-8B with a 12-person human evaluation; few-shot scored best."
+  ]
 }

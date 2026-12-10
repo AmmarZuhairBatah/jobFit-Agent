@@ -1,3 +1,16 @@
 id,url,source,date_found,title,company,location,salary_aed_month,required_skills,decision,notes
 a01,https://ae.indeed.com/viewjob?from=app-tracker-post_apply-appcard&hl=en&jk=bc0964664e997d10&tk=1k9fg48lsktfq800,indeed,2026-12-10,ai agents and automation engineer,sensia ventures group LLC,Dubai,15000,"Arabic, IT",Apply,
 a02,https://ae.indeed.com/viewjob?jk=a1a3efddec95260a,indeed,2026-12-10,Trainee test engineer,qualitykiosk technologies,dubai,,"fresher, arabic",Apply,
+a03,https://ae.indeed.com/viewjob?jk=dd90a1ba066528ae,indeed,2026-12-10,Ai and data analytics intern,VIAIA technologies LLC,Abu Dhabi,,"on site abu dhabi, computer science, python, AI, data analytics",Skip,on site abu dhabi is an issue
+a04,https://ae.indeed.com/viewjob?jk=e08bab7bee3da982,indeed,2026-12-10,full stack software engineering intern ai platform,VIAIA technologies,abu dhabi,,"computer science, type script, react, next.js, node.js",Skip,on site abu dhabi is not an option
+a05,https://ae.indeed.com/viewjob?jk=60deee5c1fb1190c,indeed,2026-12-10,digital marketing and AI automation specialist,noor deira steel trading LLC,sharjah,8000,"ai agents, gen AI, python, google tag, meta pixel, english",Apply,
+a06,https://ae.indeed.com/viewjob?jk=e346d9427d23cd4d,indeed,2026-12-10,ai engineer,greenfield marine technologies,abu dhabi,,"3 years experience, strong python, rag, postgresql,sql, english",Skip,onsite abu dhabi is a no
+a07,https://ae.indeed.com/viewjob?jk=b35eeb2d640b0186,indeed,2026-12-10,business process and ai specialist,OBT,dubai,,"1-3 years, ai",Apply,
+a08,https://ae.indeed.com/viewjob?jk=a731b134f2fe4e0e,indeed,2026-12-10,ai and automation engineer,ovo luxury signature,dubai,5000,"erp, crm, python, english, bachelor's",Apply,
+a09,https://ae.indeed.com/viewjob?jk=29ad80e0f7b344cd,indeed,2026-12-10,ai consultant,confidential,al ain,,"3-5 years, gen ai, business knowledge, f&b, arabic",Skip,
+a10,https://ae.indeed.com/viewjob?jk=3885998ed651df22,indeed,2026-12-10,ai solution consultant,apexaora innovation llc fz,dubai,5000,b2b; uae market;ai,Skip,
+a11,https://ae.indeed.com/viewjob?jk=225690dcf3f69cd7,indeed,2026-12-10,full stack developer,loginet gulf commercial brokers llc soc,dubai,30000,3-5 years;software developement;node.js;typescript;css;,Apply,
+a12,https://ae.indeed.com/viewjob?jk=e751db99a1d7d7e6,indeed,2026-12-10,forward deployeed engineer fde specialisst,globant,dubai,,5 years;software developer;python,Skip,
+a13,https://ae.indeed.com/viewjob?jk=89f4002153c81ad3,indeed,2026-12-10,robotics ai trainer,brainy n bright,abu dhabi,,1-3 years;robotics;ai;python,Skip,abu dhabi on site is a no
+a14,https://ae.indeed.com/viewjob?jk=2fa816a7fa4ea6e4,indeed,2026-12-10,ai native right hand of the ceo,paradox group,dubai,,english;french;ai;python,Apply,
+a15,https://ae.indeed.com/viewjob?jk=6c8174fa2c689d0e,indeed,2026-12-10,ai engineer,parkonic parking systems and management,dubai,,3 years;software developement;python;llm;api,Apply,

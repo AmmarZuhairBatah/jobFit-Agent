@@ -142,6 +142,7 @@ NOTE_PROMPT = """Write a cover note of at most 120 words for {name} applying to 
 Use ONLY these skills and evidence. Do not mention any other skill, tool, language or experience.
 Skills that match this job: {matched}
 Evidence: {evidence}
+Projects (mention both, JobFit Agent first, one sentence each): {projects}
 Education: {education}
 Tone: between formal and casual. No phone number. No placeholders. Plain text only."""
 
@@ -159,6 +160,9 @@ def find_unsupported_claims(note: str, profile: dict, missing_skills: list[str])
 
 def draft_cover_note(job: dict, match: dict, profile: dict, client, usage: Usage) -> dict:
     matched_names = sorted({m["my_skill"] for m in match["matched"]})
+    if not matched_names:
+        # No direct match (e.g. a --note on a Skip): fall back to the skills with real evidence.
+        matched_names = sorted(profile.get("evidence", {}))
     evidence = {k: v for k, v in profile.get("evidence", {}).items() if k in matched_names} or profile.get("evidence", {})
     prompt = NOTE_PROMPT.format(
         name=profile["candidate"],
@@ -166,10 +170,20 @@ def draft_cover_note(job: dict, match: dict, profile: dict, client, usage: Usage
         company=job.get("company") or "your company",
         matched=", ".join(matched_names) or "none",
         evidence=json.dumps(evidence),
+        projects=json.dumps(profile.get("projects", [])),
         education=profile.get("education", ""),
     )
-    resp = chat(client, usage, messages=[{"role": "user", "content": prompt}])
-    note = (resp.choices[0].message.content or "").strip()
+    note = ""
+    max_tokens = 2000  # gpt-oss "thinks" before writing, so leave plenty of room
+    for _ in range(3):
+        resp = chat(client, usage, messages=[{"role": "user", "content": prompt}], max_completion_tokens=max_tokens)
+        choice = resp.choices[0]
+        note = (choice.message.content or "").strip()
+        if getattr(choice, "finish_reason", None) == "length":
+            max_tokens *= 2  # cut off mid-way: try again with more room
+            continue
+        if note:
+            break
     return {"note": note, "unsupported_claims": find_unsupported_claims(note, profile, match["missing"])}
 
 
