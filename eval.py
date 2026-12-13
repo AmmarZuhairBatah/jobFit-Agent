@@ -138,6 +138,7 @@ def main() -> None:
                 "pred_salary_aed_month": res.salary.get("aed_month_max"),
                 "match_score": res.match.get("match_score", ""),
                 "unsupported_claims": "; ".join(res.unsupported_claims),
+                "note": res.note,
                 "steps": res.steps, "tokens": res.tokens, "seconds": res.seconds, "error": res.error,
             }
             rows.append(row)

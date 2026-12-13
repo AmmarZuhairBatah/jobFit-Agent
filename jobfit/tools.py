@@ -147,14 +147,30 @@ Education: {education}
 Tone: between formal and casual. No phone number. No placeholders. Plain text only."""
 
 
+def _profile_text(profile: dict) -> str:
+    """Everything the profile says about the candidate, for checking claims against."""
+    parts = list(profile.get("evidence", {}).values()) + list(profile.get("projects", []))
+    parts += [profile.get("education", "")]
+    return " ".join(parts).lower()
+
+
 def find_unsupported_claims(note: str, profile: dict, missing_skills: list[str]) -> list[str]:
-    """Skill words in the note that are not backed by skills.json."""
+    """Skill words in the note that nothing in skills.json backs up.
+
+    A word counts as backed up if it is one of the listed skills, or if it appears in
+    the evidence or projects text (e.g. "AI agent" is backed by the JobFit Agent project).
+    """
     mine = [a for s in profile["skills"] for a in s["aliases"]]
-    candidates = set(COMMON_SKILLS) | {m.lower() for m in missing_skills}
+    backed_text = _profile_text(profile)
+    candidates = set(COMMON_SKILLS) | {m.lower().strip() for m in missing_skills if m.strip()}
     found = []
     for term in sorted(candidates):
-        if _matches_any(note, [term]) and not _matches_any(term, mine):
-            found.append(term)
+        if not _matches_any(note, [term]):
+            continue
+        singular = term[:-1] if term.endswith("s") else term
+        if _matches_any(term, mine) or _matches_any(backed_text, [term]) or _matches_any(backed_text, [singular]):
+            continue
+        found.append(term)
     return found
 
 

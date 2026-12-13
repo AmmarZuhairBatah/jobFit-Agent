@@ -1,3 +1,5 @@
-system,model,n,errors,title_accuracy,location_accuracy,salary_accuracy,decision_accuracy,notes_written,claim_free_rate,avg_steps,avg_tokens,avg_seconds
-agent,openai/gpt-oss-20b,15,6,0.267,0.533,0.8,0.267,0,,2.47,3779.47,23.25
-baseline,openai/gpt-oss-20b,15,7,0.2,0.4,0.8,0.267,1,0.0,1.0,1109.4,11.91
+system,split,model,n,errors,title_accuracy,location_accuracy,salary_accuracy,decision_accuracy,notes_written,claim_free_rate,avg_steps,avg_tokens,avg_seconds
+agent,all,openai/gpt-oss-20b,15,0,1.0,1.0,1.0,0.933,2,0.0,3.93,6172.47,29.68
+baseline,all,openai/gpt-oss-20b,15,0,1.0,1.0,1.0,0.867,6,0.667,1.0,1596.6,7.58
+agent,dev,openai/gpt-oss-20b,15,0,1.0,1.0,1.0,0.933,2,0.0,3.93,6172.47,29.68
+baseline,dev,openai/gpt-oss-20b,15,0,1.0,1.0,1.0,0.867,6,0.667,1.0,1596.6,7.58

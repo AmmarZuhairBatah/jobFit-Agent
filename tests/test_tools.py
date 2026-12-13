@@ -54,3 +54,9 @@ def test_log_to_tracker_dry_run(tmp_path):
     path = tmp_path / "tracker.csv"
     out = tools.log_to_tracker({"title": "A"}, path, dry_run=True)
     assert out["logged"] is False and not path.exists()
+
+
+def test_claims_backed_by_projects_are_not_flagged():
+    note = "I built JobFit Agent, an AI agent that screens job ads, and I use Python."
+    assert tools.find_unsupported_claims(note, PROFILE, ["AI agents", "AI", "Ads", "Shopify"]) == []
+    assert tools.find_unsupported_claims("I have Shopify experience.", PROFILE, ["Shopify"]) == ["shopify"]

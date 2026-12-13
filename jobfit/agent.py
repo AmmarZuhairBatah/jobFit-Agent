@@ -168,6 +168,7 @@ def run_agent(ad_text: str, client, profile: Optional[dict] = None, tracker_path
         {"role": "user", "content": "Screen this job ad."},
     ]
     start = time.perf_counter()
+    nudged = False
     try:
         for _ in range(MAX_STEPS):
             try:
@@ -185,6 +186,12 @@ def run_agent(ad_text: str, client, profile: Optional[dict] = None, tracker_path
             msg = resp.choices[0].message
             messages.append(_assistant_message(msg))
             if not msg.tool_calls:
+                if "logged" not in box.state and not nudged:
+                    # The model stopped before giving a verdict: remind it once.
+                    nudged = True
+                    messages.append({"role": "user", "content": "You have not called log_to_tracker yet. "
+                                     "Decide Apply or Skip and call log_to_tracker now."})
+                    continue
                 result.summary = (msg.content or "").strip()
                 break
             for call in msg.tool_calls:

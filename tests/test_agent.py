@@ -86,3 +86,16 @@ def test_agent_recovers_from_rejected_tool_call():
     assert res.error == ""
     assert [s["tool"] for s in res.trace] == ["extract_job", "(invalid tool call)", "check_salary", "log_to_tracker"]
     assert res.salary["status"] == "not_listed" and res.verdict == "Skip"
+
+
+def test_agent_is_reminded_to_log_a_verdict():
+    client = FakeClient([
+        tool_reply("extract_job"),
+        text_reply(json.dumps(JOB)),
+        text_reply("I think this is a Skip."),            # stops without logging
+        tool_reply("log_to_tracker", {"verdict": "Skip", "reason": "test"}),
+        text_reply("Skip"),
+    ])
+    res = run_agent("ad", client, dry_run=True)
+    assert res.verdict == "Skip"
+    assert any("log_to_tracker" in str(m.get("content", "")) for m in client.requests[-1]["messages"] if m["role"] == "user")
