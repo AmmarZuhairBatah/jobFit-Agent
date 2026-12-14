@@ -107,7 +107,23 @@ class ToolBox:
         self.dry_run = dry_run
         self.state: dict = {}
 
+    REPEATABLE_STATE = {"extract_job": "job", "match_skills": "match", "check_salary": "salary", "draft_cover_note": "note"}
+
+    def next_step_hint(self) -> str:
+        if "job" not in self.state:
+            return "call extract_job"
+        if "match" not in self.state:
+            return "call match_skills"
+        if "salary" not in self.state:
+            return "call check_salary"
+        return "decide Apply or Skip, call draft_cover_note only if Apply, then call log_to_tracker"
+
     def call(self, name: str, args: dict) -> dict:
+        key = self.REPEATABLE_STATE.get(name)
+        if key and key in self.state:
+            # The model is repeating a step it already finished: don't spend tokens, point it forward.
+            return {"already_done": True, "result": self.state[key],
+                    "next": f"Do not call {name} again. Next: {self.next_step_hint()}."}
         if name == "extract_job":
             out = tools.extract_job(self.ad_text, self.client, self.usage)
             if "error" not in out:
@@ -208,6 +224,23 @@ def run_agent(ad_text: str, client, profile: Optional[dict] = None, tracker_path
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(out, default=str)})
         else:
             result.error = f"stopped after {MAX_STEPS} steps"
+        if "logged" not in box.state and "job" in box.state:
+            # Ran out of steps (or stopped) without a verdict: make the model give one, as a last step.
+            messages.append({"role": "user", "content": "Stop now. Decide Apply or Skip using the rules and call log_to_tracker."})
+            resp = chat(client, usage, messages=messages, tools=TOOL_SCHEMAS,
+                        tool_choice={"type": "function", "function": {"name": "log_to_tracker"}})
+            for call in resp.choices[0].message.tool_calls or []:
+                try:
+                    args = json.loads(call.function.arguments or "{}")
+                except json.JSONDecodeError:
+                    continue
+                out = box.call("log_to_tracker", args)
+                step = {"tool": "log_to_tracker", "args": args, "result": out, "forced": True}
+                result.trace.append(step)
+                if on_step:
+                    on_step(step)
+            if "logged" in box.state:
+                result.error = ""
     except DailyLimitReached:
         raise
     except Exception as err:  # noqa: BLE001

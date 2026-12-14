@@ -139,6 +139,7 @@ def main() -> None:
                 "match_score": res.match.get("match_score", ""),
                 "unsupported_claims": "; ".join(res.unsupported_claims),
                 "note": res.note,
+                "tool_sequence": " > ".join(t["tool"] + ("*" if t.get("forced") else "") for t in res.trace),
                 "steps": res.steps, "tokens": res.tokens, "seconds": res.seconds, "error": res.error,
             }
             rows.append(row)
@@ -157,7 +158,7 @@ def main() -> None:
     if not rows:
         raise SystemExit("FAIL - no ads were run. Check data/labels.csv ids match the .txt file names.")
     with (out_dir / "detailed_results.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
         writer.writeheader()
         writer.writerows(rows)
     summary = []

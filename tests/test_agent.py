@@ -99,3 +99,13 @@ def test_agent_is_reminded_to_log_a_verdict():
     res = run_agent("ad", client, dry_run=True)
     assert res.verdict == "Skip"
     assert any("log_to_tracker" in str(m.get("content", "")) for m in client.requests[-1]["messages"] if m["role"] == "user")
+
+
+def test_agent_repeats_are_cut_short_and_a_verdict_is_forced():
+    client = FakeClient([tool_reply("extract_job"), text_reply(json.dumps(JOB))]
+                        + [tool_reply("extract_job") for _ in range(9)]
+                        + [tool_reply("log_to_tracker", {"verdict": "Skip", "reason": "forced"})])
+    res = run_agent("ad", client, dry_run=True)
+    assert res.trace[1]["result"]["already_done"] is True
+    assert res.trace[-1].get("forced") and res.verdict == "Skip" and res.error == ""
+    assert client.requests[-1]["tool_choice"]["function"]["name"] == "log_to_tracker"
