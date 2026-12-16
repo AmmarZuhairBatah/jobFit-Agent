@@ -1,5 +1,7 @@
 # JobFit Agent
 
+[![tests](https://github.com/AmmarZuhairBatah/jobFit-Agent/actions/workflows/tests.yml/badge.svg)](https://github.com/AmmarZuhairBatah/jobFit-Agent/actions/workflows/tests.yml)
+
 **Live demo:** https://jobfit-agent-az.streamlit.app/
 
 A tool-using AI agent that screens job ads for me: it reads an ad, checks it against my real skills and my salary floor, decides Apply or Skip, drafts a short cover note that only claims skills I have, and logs the result to a tracker. It is evaluated against a single-prompt baseline on hand-labelled job ads.
