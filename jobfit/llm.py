@@ -70,8 +70,10 @@ def chat(client, usage: Usage, retries: int = 3, **kwargs):
             usage.add(resp, time.perf_counter() - start)
             return resp
         except Exception as err:  # noqa: BLE001
-            if "tokens per day" in str(err).lower():
+            text = str(err).lower()
+            if "tokens per day" in text or "requests per day" in text:
                 raise DailyLimitReached(str(err)[:200]) from err
             if attempt == retries or not _retryable(err):
                 raise
-            time.sleep(2 * 2**attempt)
+            # A per-minute limit needs a longer wait than a server hiccup.
+            time.sleep(20 * (attempt + 1) if "per minute" in text else 2 * 2**attempt)
